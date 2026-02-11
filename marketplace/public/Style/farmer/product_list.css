@@ -1,0 +1,134 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-image: url("../../Image/23d1a2d4c4b3371746b9b6044a6c0890.jpg");
+    color: #333;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+h1 {
+    color: #007bff;
+    margin: 30px 0;
+    font-size: 2.5em;
+    padding-bottom: 10px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px; 
+    justify-content: center;
+    max-width: 1200px;
+    width: 100%;
+}
+
+
+.item {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 300px; 
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.item img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #eee;
+}
+
+.name {
+    font-size: 1.5em;
+    color: #28a745;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.description {
+    color: #6c757d;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    min-height: 40px;
+    /* overflow:unset; */
+    /* height: 10%; */
+}
+
+.price {
+    font-size: 1.4em;
+    color: #dc3545;
+    font-weight: 700;
+    margin-top: auto;
+    margin-bottom: 5px;
+}
+
+.quantity {
+    font-size: 1em;
+    color: #6c757d;
+    padding: 5px 10px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    margin-top: 5px;
+}
+
+.btns{
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+}
+
+.btns button{
+    padding: 10px 20px;
+    border: none;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 5px;
+    color: #f8f9fa;
+}
+
+.btns .edit_btn{
+    background-color: #28a745;
+}
+
+.btns .delete_btn{
+    background-color: #dc3545;
+}
+
+@media (max-width: 768px) {
+    .item {
+        width: calc(50% - 30px);
+        min-width: 250px;
+    }
+}
+
+@media (max-width: 500px) {
+    .item {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+}

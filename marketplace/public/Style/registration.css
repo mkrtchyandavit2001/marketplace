@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700&display=swap');
+
+:root {
+    --primary-color: #2e7d32;
+    --primary-hover: #1b5e20;
+    --bg-color: #f3f4f6;
+    --card-bg: #ffffff;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --danger-bg: #ffebee;
+    --danger-text: #c62828;
+    --success-bg: #e8f5e9;
+    --success-text: #2e7d32;
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+  background-image: url("../Image/f9100ebcec004ca77d08a79e8fae6fd2.jpg");
+    font-family: 'Noto Sans Armenian', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- Message / Alert Box --- */
+.message {
+    width: 100%;
+    max-width: 450px;
+    margin-bottom: 20px;
+    min-height: 10px;
+}
+
+.error, .success {
+    display: block;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    animation: slideDown 0.4s ease-out;
+    margin-bottom: 10px;
+}
+
+.error {
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid #ffcdd2;
+}
+
+.success {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid #c8e6c9;
+}
+
+/* --- Form Container --- */
+form {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 450px; /* Slightly wider than login for more fields */
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Spacing between inputs */
+    position: relative;
+    border-top: 5px solid var(--primary-color);
+}
+
+h2 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* --- Inputs & Selects --- */
+input, select {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #f9fafb;
+    font-family: inherit;
+    color: var(--text-dark);
+}
+
+/* Custom styling for Select Dropdowns to remove ugly default arrow */
+select {
+    appearance: none;
+    cursor: pointer;
+    /* Adds a custom SVG arrow encoded in CSS */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%232e7d32'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.2em;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+}
+
+input::placeholder {
+    color: #9ca3af;
+}
+
+/* --- Dynamic Market Box --- */
+#marketBox {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* --- Buttons --- */
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* --- Links --- */
+a {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: var(--primary-hover);
+}
+
+/* --- Animation Keyframes --- */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 500px) {
+    form {
+        padding: 30px 20px;
+    }
+    h2 {
+        font-size: 1.5rem;
+    }
+}

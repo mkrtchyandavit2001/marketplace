@@ -1,0 +1,148 @@
+/*Global css*/
+
+* {
+  box-sizing: border-box; 
+}
+
+img{
+  width: 100%;
+  object-fit: cover;
+}
+
+a{
+  text-decoration: none;
+}
+
+ul, ol{
+  list-style: none;
+}
+
+
+
+/*Main css*/
+
+body {
+  background-image: url("../Image/2f6de8f27d9fe7617eda525547e606e2.jpg");
+  background-size: cover;
+  font-family: "Gill Sans", sans-serif;
+  text-align: center;
+  font-family: "Arial", sans-serif;
+  /* padding: 20px; */
+  margin: 0;
+  color: #333;
+}
+
+h1 {
+  text-align: center;
+  color: #1a73e8; 
+  margin-bottom: 40px;
+  font-size: 2.5em;
+  font-weight: 700;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  /* padding: 0 10px; */
+    padding-top: 2rem;
+
+}
+
+.container > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  text-align: center;
+
+  background-color: #ffffff; 
+  border-radius: 15px; 
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s;
+  border-bottom: 6px solid #4caf50; 
+}
+
+.container > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2); 
+}
+
+.container img {
+  width: 100%;
+  max-height: 200px; 
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #e0e0e0;
+}
+
+.container h2 {
+  color: #333;
+  font-size: 1.6em;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.container span {
+  display: block; 
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.container span:nth-of-type(1) {
+  font-weight: 500;
+  color: #333; 
+  content: "📞 ";
+}
+
+.container span a {
+  color: #1a73e8; 
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 2px solid #a3c1f7;
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.container span a:hover {
+  color: #0d47a1;
+  border-bottom: 2px solid #0d47a1;
+}
+
+.button-container {
+  margin-top: 25px;
+  width: 100%;
+}
+
+.retro-button {
+  display: block;
+  width: 90%;
+  padding: 12px 15px;
+  margin: 0 auto;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1em;
+  text-transform: uppercase;
+  background-color: #4caf50; 
+  border-radius: 8px;
+  border: 2px solid #388e3c; 
+  box-shadow: 0 5px 0 0 #388e3c; 
+  transition: all 0.1s;
+}
+
+.retro-button:hover {
+  background-color: #5cb860; 
+  box-shadow: 0 5px 0 0 #388e3c;
+}
+
+.retro-button:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 0 #388e3c; 
+  background-color: #388e3c; 
+}

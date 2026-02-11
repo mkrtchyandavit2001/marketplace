@@ -1,0 +1,133 @@
+/* Import a clean font that supports Armenian characters */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700&display=swap');
+
+:root {
+    --primary-color: #2e7d32; /* Forest Green */
+    --primary-hover: #1b5e20; /* Darker Green */
+    --accent-color: #ff9800;  /* Orange for accents */
+    --bg-color: #f3f4f6;      /* Light Grey Background */
+    --card-bg: #ffffff;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Sans Armenian', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    padding-bottom: 50px;
+}
+
+/* --- Container Layout --- */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    /* Responsive Grid: Cards will fit automatically */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* --- Empty State --- */
+.container > h2 {
+    grid-column: 1 / -1; /* Span full width */
+    text-align: center;
+    color: var(--text-light);
+    font-weight: 400;
+    margin-top: 50px;
+    font-size: 1.5rem;
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* --- Farmer Card (.item) --- */
+.item {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 5px solid var(--primary-color); /* Colorful top border */
+    position: relative;
+    overflow: hidden;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* --- Card Typography --- */
+.name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+.email, .tel_number {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Add generic icons using CSS pseudo-elements (No HTML change needed) */
+.email::before {
+    content: "✉";
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.tel_number::before {
+    content: "📞";
+    color: var(--primary-color);
+    font-size: 1rem;
+}
+
+/* --- Action Button --- */
+.item a {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 50px; /* Pill shape */
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, transform 0.2s;
+    align-self: flex-start; /* Align left */
+    box-shadow: 0 4px 6px rgba(46, 125, 50, 0.2);
+}
+
+/* Push button to bottom if cards have different content heights */
+.item a {
+    margin-top: auto; 
+}
+
+.item a:hover {
+    background-color: var(--primary-hover);
+    transform: scale(1.05);
+}
+
+/*  */

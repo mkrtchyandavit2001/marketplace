@@ -1,0 +1,74 @@
+.container {
+  /* height: 100vh; */
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  background-image: url("../../Image/23d1a2d4c4b3371746b9b6044a6c0890.jpg");
+  font-family: "Arial", sans-serif;
+
+}
+
+.item {
+  background-color: aliceblue;
+  box-shadow:
+    0 4px 8px 0 rgba(0, 0, 0, 0.2),
+    0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    border-radius: 12px;
+  width: 50vh;
+  padding: 20px;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  transition: all 0.5s;
+  cursor: pointer;
+}
+
+.item:hover{
+    transform:scale(1.01)
+}
+
+.item .marketImg {
+  border-radius: 12px;
+}
+
+.item h3{
+    font-size: 25px;
+    padding: 10px 0;
+}
+
+.item span{
+    font-size: 15px;
+    padding-bottom: 10px;
+}
+
+img {
+  border-radius: 5px;
+
+  width: 100%;
+  object-fit: contain;
+}
+
+.item .marketImg{
+    overflow: hidden;
+    height: 220px;
+}
+
+.item .location{
+    margin-top: 5px;
+     box-shadow:
+    0 4px 8px 0 rgba(0, 0, 0, 0.2),
+    0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    text-decoration: none;
+    color: #000;
+    text-align: center;
+    padding: 10px 0;
+    border-radius: 7px;
+    background-color: #50C878;
+    transition: all 0.5s;
+}
+
+.item .location:hover{
+    background-color: #118236;
+    color: #fff;
+}

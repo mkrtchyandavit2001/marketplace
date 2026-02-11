@@ -1,0 +1,95 @@
+:root {
+    /* Keeping consistent colors */
+    --primary-green: #2e7d32;
+    --text-dark: #1f2937;
+    --text-medium: #4b5563;
+    --white-transparent: rgba(255, 255, 255, 0.95);
+    --shadow-nav: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+body {
+    /* Reset body margin so navbar touches edges */
+    margin: 0; 
+    font-family: 'Inter', 'Noto Sans Armenian', sans-serif;
+}
+
+/* --- Main Navigation Bar --- */
+nav {
+    background-image: url("../../Image/23d1a2d4c4b3371746b9b6044a6c0890.jpg");
+    display: flex;
+    justify-content: center; /* Centers the links */
+    align-items: center;
+    padding: 1rem 2rem;
+    
+    /* Sticky Magic */
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Ensures nav stays ON TOP of products */
+    
+    /* Glassmorphism Effect */
+    background-color: var(--white-transparent);
+    backdrop-filter: blur(10px); /* Blurs content behind the nav */
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-nav);
+}
+
+/* --- Links --- */
+nav a {
+    text-decoration: none;
+    color: var(--text-medium);
+    font-weight: 600;
+    font-size: 1rem;
+    margin: 0 1.2rem;
+    padding: 0.5rem 0;
+    position: relative; /* Needed for the underline animation */
+    transition: color 0.3s ease;
+}
+
+/* --- Hover Animation (Sliding Underline) --- */
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-green);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+nav a:hover {
+    color: var(--primary-green);
+}
+
+nav a:hover::after {
+    width: 100%; /* Line grows from left to right */
+}
+
+/* --- Active State (Optional: Add class="active" to the current page link in PHP) --- */
+nav a.active {
+    color: var(--primary-green);
+}
+nav a.active::after {
+    width: 100%;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    nav {
+        justify-content: flex-start; /* Align left for scrolling */
+        overflow-x: auto; /* Allows horizontal scrolling on small phones */
+        white-space: nowrap; /* Prevents wrapping to new lines */
+        padding: 1rem;
+    }
+    
+    nav a {
+        margin: 0 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    /* Hide scrollbar for cleaner look */
+    nav::-webkit-scrollbar {
+        display: none; 
+    }
+}

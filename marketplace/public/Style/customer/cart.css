@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700&display=swap');
+
+:root {
+    --primary-color: #2e7d32; /* Forest Green */
+    --primary-hover: #1b5e20; /* Darker Green */
+    --accent-color: #ff9800;  /* Orange for price/emphasis */
+    --bg-color: #f3f4f6;      /* Light Grey Background */
+    --card-bg: #ffffff;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Sans Armenian', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    padding-bottom: 50px;
+    min-height: 100vh;
+}
+
+/* --- Main Container --- */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* --- Empty State --- */
+.container > h2 {
+    text-align: center;
+    color: var(--text-light);
+    font-weight: 400;
+    margin-top: 50px;
+    font-size: 1.5rem;
+    padding: 40px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    border-left: 5px solid var(--accent-color);
+}
+
+/* --- Cart Item Card (.item) --- */
+.item {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 20px;
+    transition: all 0.3s ease;
+}
+
+.item:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Product Image --- */
+.item img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0; /* Prevents image from shrinking */
+}
+
+/* --- Product Details Section --- */
+.title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0;
+    flex-grow: 1; /* Allows title to take available space */
+}
+
+.description {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Limit description to 2 lines */
+    -webkit-box-orient: vertical;
+    max-width: 300px; /* Limit width in wider views */
+}
+
+/* --- Price and Quantity --- */
+.price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-color); /* Highlight the price */
+    flex-shrink: 0;
+    margin-left: auto; /* Push to the right */
+    text-align: right;
+}
+
+.quantity {
+    font-size: 1rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+/* --- Quantity Buttons (Add/Remove) --- */
+.remove_from_cart, .add_to_cart {
+    width: 35px;
+    height: 35px;
+    border: 1px solid var(--primary-color);
+    background-color: var(--card-bg);
+    color: var(--primary-color);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.remove_from_cart:hover, .add_to_cart:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* --- Layout Adjustments for Mobile --- */
+@media (max-width: 768px) {
+    .item {
+        flex-wrap: wrap; /* Wrap content on smaller screens */
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .item img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .title {
+        flex-basis: 100%; /* Title takes full width */
+        order: 1;
+        margin-bottom: 5px;
+    }
+
+    .description {
+        flex-basis: 100%;
+        max-width: none;
+        order: 2;
+    }
+
+    .price {
+        order: 3;
+        margin: 0;
+        font-size: 1.1rem;
+    }
+
+    .quantity {
+        order: 4;
+    }
+
+    /* Group quantity buttons together */
+    .remove_from_cart {
+        order: 5;
+    }
+    .add_to_cart {
+        order: 6;
+    }
+
+    /* Adjust spacing of quantity controls */
+    .quantity, .remove_from_cart, .add_to_cart {
+        margin-left: 0;
+    }
+}
